@@ -290,7 +290,7 @@ fn check_write(path: &Path) -> db::Result<()> {
         .to_string_lossy()
         .to_lowercase();
     if !["md", "srt", "vtt", "png", "jpg", "jpeg", "webp", "gif"].contains(&ext.as_str()) {
-        return Err("仅支持写入笔记、字幕和图片文件".into());
+        return Err("仅支持写入 Markdown、字幕和图片文件".into());
     }
     Ok(())
 }

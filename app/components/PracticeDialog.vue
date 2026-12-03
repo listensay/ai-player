@@ -65,7 +65,6 @@ const selectionItems = [
 const results = { solid: '回答正确', partial: '部分正确', retry: '需要复习' }
 const daily = state.mode === 'daily'
 const sourceLabels = {
-  note: '本课笔记',
   subtitle: '字幕',
   supplement: daily ? '今日知识汇总' : '补充材料',
   summary: '知识点总结',
@@ -509,7 +508,7 @@ async function upload(event: Event) {
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <h3 class="practice-section-title flex items-center gap-3">
                   <span class="practice-result-icon"
-                    ><AppIcon :name="attempt.feedback.result === 'solid' ? 'check' : 'note'" :size="22" /></span
+                    ><AppIcon :name="attempt.feedback.result === 'solid' ? 'check' : 'file-text'" :size="22" /></span
                   >{{ attempt.feedback.grade ? '作业评分' : results[attempt.feedback.result] }}
                 </h3>
                 <VSelect

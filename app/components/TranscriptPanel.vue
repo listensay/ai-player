@@ -116,7 +116,7 @@ function cancelRefine() {
 async function quote(seg: { start: number; text: string }) {
   try {
     await navigator.clipboard.writeText(`${formatTime(seg.start)} ${seg.text}`)
-    emit('toast', '已复制，可粘贴到 Notion')
+    emit('toast', '已复制')
   } catch {
     emit('toast', '复制失败，请重试。')
   }
@@ -430,7 +430,7 @@ onBeforeUnmount(() => {
           class="flex h-14 w-14 items-center justify-center rounded-2xl bg-sunbeam-yellow text-charcoal-ink"
           aria-hidden="true"
         >
-          <AppIcon name="note" :size="26" />
+          <AppIcon name="file-text" :size="26" />
         </span>
         <h3 class="mt-4 text-body font-bold">本节暂无逐字稿</h3>
 

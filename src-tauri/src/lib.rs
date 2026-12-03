@@ -1,22 +1,15 @@
-mod affine;
-mod affine_server;
 mod asr;
 mod data_storage;
 mod db;
 mod desktop;
-#[cfg(feature = "desktop-smoke")]
-mod desktop_smoke;
 mod files;
 mod learning_integrations;
 mod legacy_data;
 mod mac_reminders;
 mod media_duration;
-mod notes_storage;
 mod programming;
 mod programming_process;
 mod reminder_links;
-#[cfg(target_os = "macos")]
-mod webview_cursor_macos;
 use rusqlite::Connection;
 use serde_json::Value;
 use std::{
@@ -45,9 +38,6 @@ async fn database_request(
     body: Value,
 ) -> db::Result<Value> {
     tauri::async_runtime::spawn_blocking(move || {
-        if endpoint == "notes" || endpoint == "note-images" {
-            return Err("本地笔记已停用，请使用 Notion。".into());
-        }
         let state = app.state::<AppState>();
         let mut conn = state.db.lock().map_err(|e| e.to_string())?;
         db::request(&mut conn, &endpoint, &method, query, body)
@@ -158,12 +148,8 @@ fn finish_close(app: tauri::AppHandle) {
 }
 
 pub fn run() {
-    let builder = tauri::Builder::default();
-    #[cfg(feature = "desktop-smoke")]
-    let builder = builder.plugin(desktop_smoke::init());
-    builder
+    tauri::Builder::default()
         .manage(desktop::DesktopState::default())
-        .manage(affine::AffineState::default())
         .manage(asr::AsrManager::default())
         .manage(programming::ProgrammingManager::default())
         .manage(reminder_links::ReminderLinks::default())
@@ -173,11 +159,7 @@ pub fn run() {
         .plugin(tauri_plugin_notification::init())
         .plugin(
             tauri_plugin_autostart::Builder::new()
-                .app_name(if cfg!(feature = "desktop-smoke") {
-                    "Study Helper Smoke"
-                } else {
-                    "Study Helper"
-                })
+                .app_name("Study Helper")
                 .arg("--autostart")
                 .build(),
         )
@@ -206,31 +188,8 @@ pub fn run() {
                 }
             }
         })
-        .on_menu_event(|app, event| {
-            #[cfg(debug_assertions)]
-            if event.id().as_ref() == "inspect-notes" {
-                if let Some(view) = app.get_webview(affine::LABEL) {
-                    view.open_devtools();
-                }
-            }
-            let _ = (app, event);
-        })
         .setup(|app| {
-            #[cfg(debug_assertions)]
-            if let Some(menu) = app.menu() {
-                let inspect = tauri::menu::MenuItem::with_id(
-                    app,
-                    "inspect-notes",
-                    "检查笔记",
-                    true,
-                    Some("CmdOrCtrl+Shift+I"),
-                )?;
-                let submenu = tauri::menu::Submenu::with_items(app, "开发", true, &[&inspect])?;
-                menu.append(&submenu)?;
-            }
-            #[cfg(not(feature = "desktop-smoke"))]
             let directory = app.path().app_data_dir()?;
-            #[cfg(not(feature = "desktop-smoke"))]
             let directory = if std::env::var("AI_PLAYER_DEV_ISOLATE")
                 .map(|v| v == "1")
                 .unwrap_or(false)
@@ -239,8 +198,6 @@ pub fn run() {
             } else {
                 directory
             };
-            #[cfg(feature = "desktop-smoke")]
-            let directory = desktop_smoke::directory().map_err(std::io::Error::other)?;
             app.manage(data_storage::StorageStartup {
                 directory,
                 gate: Mutex::new(()),
@@ -249,14 +206,6 @@ pub fn run() {
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
-            #[cfg(feature = "desktop-smoke")]
-            desktop_smoke::desktop_smoke_report,
-            #[cfg(feature = "desktop-smoke")]
-            desktop_smoke::desktop_smoke_affine,
-            #[cfg(feature = "desktop-smoke")]
-            desktop_smoke::desktop_smoke_notes_directory,
-            #[cfg(feature = "desktop-smoke")]
-            desktop_smoke::desktop_smoke_desktop,
             asr::confirm_asr_quit,
             asr::asr_start,
             asr::asr_stop,
@@ -280,21 +229,6 @@ pub fn run() {
             data_storage::choose_data_directory,
             data_storage::cancel_data_directory,
             data_storage::data_storage_flush,
-            notes_storage::notes_storage_info,
-            notes_storage::choose_notes_directory,
-            notes_storage::notes_storage_boot,
-            notes_storage::notes_storage_commit,
-            notes_storage::notes_storage_abort,
-            notes_storage::notes_store_request,
-            notes_storage::notes_storage_flush,
-            notes_storage::notes_storage_flush_result,
-            affine::affine_prepare,
-            affine::affine_layout,
-            affine::affine_ai_request,
-            affine::affine_ai_cancel,
-            affine::affine_ai_response,
-            affine::affine_save_export,
-            affine::affine_lesson_context,
             database_request,
             export_learning_plan,
             export_study_digest,

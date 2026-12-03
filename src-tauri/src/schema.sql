@@ -35,26 +35,7 @@
       PRIMARY KEY (course_id, date)
     );
 
-    -- 4. 课节笔记 (Markdown 内容)
-    CREATE TABLE IF NOT EXISTS notes (
-      course_id TEXT NOT NULL,
-      video_path TEXT NOT NULL,
-      content TEXT NOT NULL,
-      updated_at INTEGER NOT NULL,
-      PRIMARY KEY (course_id, video_path)
-    );
-
-    -- 5. 笔记截图与图片 (Base64 存储)
-    CREATE TABLE IF NOT EXISTS note_images (
-      id TEXT PRIMARY KEY,
-      course_id TEXT NOT NULL,
-      video_path TEXT NOT NULL,
-      name TEXT NOT NULL,
-      data_base64 TEXT NOT NULL,
-      created_at INTEGER NOT NULL
-    );
-
-    -- 6. AI 智能导学路线与学情反馈
+    -- 4. AI 智能导学路线与学情反馈
     CREATE TABLE IF NOT EXISTS learning_guides (
       course_id TEXT PRIMARY KEY,
       plan_json TEXT,
@@ -67,7 +48,7 @@
       updated_at INTEGER NOT NULL
     );
 
-    -- 7. 课后微练习记录
+    -- 5. 课后微练习记录
     CREATE TABLE IF NOT EXISTS lesson_practices (
       course_id TEXT NOT NULL,
       video_path TEXT NOT NULL,
@@ -76,7 +57,7 @@
       PRIMARY KEY (course_id, video_path)
     );
 
-    -- 8. 应用全局配置与 AI 密钥
+    -- 6. 应用全局配置与 AI 密钥
     CREATE TABLE IF NOT EXISTS app_settings (
       key TEXT PRIMARY KEY,
       value_json TEXT NOT NULL,
@@ -84,7 +65,6 @@
     );
   
 CREATE TABLE IF NOT EXISTS course_aliases (alias_id TEXT PRIMARY KEY, course_id TEXT NOT NULL);
-CREATE INDEX IF NOT EXISTS note_images_lesson_name ON note_images(course_id, video_path, name, created_at);
 CREATE TABLE IF NOT EXISTS course_locations (course_id TEXT PRIMARY KEY, path TEXT NOT NULL);
 
 -- 课程库独立于最近打开列表；归档与移出最近列表均保留学习记录。

@@ -1,4 +1,4 @@
-/** 课程、字幕与笔记使用的本地文件接口，由 Tauri 原生命令实现。 */
+/** 课程与字幕使用的本地文件接口，由 Tauri 原生命令实现。 */
 export interface CourseHandle {
   readonly kind: 'directory' | 'file'
   readonly name: string

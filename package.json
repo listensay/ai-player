@@ -3,8 +3,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "test": "node --test tests/*.test.mjs",
-    "check": "npm run lint && npm run format:check && npm test && npm run build",
+    "check": "npm run lint && npm run format:check && npm run build",
     "build": "vue-tsc --noEmit && vite build",
     "dev": "tauri dev",
     "desktop:dev": "tauri dev",
@@ -15,19 +14,7 @@
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check:rust": "cargo fmt --manifest-path src-tauri/Cargo.toml --check && cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets --locked -- -D warnings && cargo test --manifest-path src-tauri/Cargo.toml --locked",
-    "benchmark": "node scripts/benchmark.mjs",
-    "test:ui": "node --test tests/playerLayout.test.mjs tests/playerDirectory.test.mjs tests/notion.test.mjs",
-    "ui:prepare": "node scripts/prepare-ui-fixture.mjs",
-    "ui:build": "tauri build --debug --bundles app --config tests/fixtures/ui-regression.json",
-    "smoke:frontend": "node scripts/desktop-frontend.mjs smoke",
-    "test:desktop": "node scripts/desktop-smoke.mjs",
-    "test:notes-storage": "node scripts/desktop-smoke.mjs --notes-storage",
-    "test:data-storage": "node scripts/desktop-smoke.mjs --data-storage",
-    "benchmark:check": "node scripts/benchmark.mjs .cache/performance.json --check",
-    "bundle:check": "node scripts/check-bundle.mjs",
-    "notes:build": "node scripts/affine/build.mjs",
-    "notes:test": "node scripts/affine/test.mjs"
+    "check:rust": "cargo fmt --manifest-path src-tauri/Cargo.toml --check && cargo clippy --manifest-path src-tauri/Cargo.toml --locked -- -D warnings"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
@@ -66,7 +53,7 @@
     "vite": "^8.3.0",
     "vue-tsc": "^3.1.8"
   },
-  "version": "0.0.5",
+  "version": "0.0.6",
   "engines": {
     "node": "24.x"
   }

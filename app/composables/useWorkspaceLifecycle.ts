@@ -23,7 +23,6 @@ export function useWorkspaceLifecycle(options: {
         if (options.activeJobs() && !(await desktopInvoke<boolean>('confirm_asr_quit'))) return
       }
       await options.flush()
-      await desktopInvoke('notes_storage_flush')
       await desktopInvoke('data_storage_flush')
       if (!disposed) await desktopInvoke(next === 'hide' ? 'hide_main_window' : 'finish_close')
     } catch (error) {

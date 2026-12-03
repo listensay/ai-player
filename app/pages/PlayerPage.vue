@@ -6,7 +6,6 @@ import { usePageTitle } from '~/composables/usePageTitle'
 import { formatTime } from '~/utils/time'
 import AppIcon from '~/components/AppIcon.vue'
 import CourseTree from '~/components/CourseTree.vue'
-import AffineWorkspace from '~/components/AffineWorkspace.vue'
 import TranscriptPanel from '~/components/TranscriptPanel.vue'
 import LessonKnowledgePanel from '~/components/LessonKnowledgePanel.vue'
 import UiButton from '~/components/UiButton.vue'
@@ -35,7 +34,6 @@ const {
   openPractice,
   practiceSegment,
   completeSegment,
-  noteAfterSegment,
   selectVideo,
   startSegment,
   showToast,
@@ -128,7 +126,6 @@ usePageTitle(() => `${video.value?.title ?? '播放器'} · Study Helper`)
               <p class="mt-1 text-caption text-stone">结束时间 {{ formatTime(segment.reminder.value.end, true) }}</p>
               <div class="mt-3 flex flex-wrap gap-2">
                 <UiButton size="sm" @click="practiceSegment">开始练习</UiButton>
-                <UiButton variant="ghost" size="sm" @click="noteAfterSegment">记录笔记</UiButton>
                 <UiButton variant="ghost" size="sm" @click="completeSegment">标记片段完成</UiButton>
                 <UiButton variant="text" size="sm" @click="segment.dismiss()">收起提醒</UiButton>
               </div>
@@ -137,7 +134,7 @@ usePageTitle(() => `${video.value?.title ?? '播放器'} · Study Helper`)
         </VideoStage>
       </div>
 
-      <!-- 笔记 / 逐字稿 -->
+      <!-- 学习面板 -->
       <div
         v-show="rightPanelOpen"
         id="player-learning-panel"
@@ -148,7 +145,7 @@ usePageTitle(() => `${video.value?.title ?? '播放器'} · Study Helper`)
           type="button"
           class="player-panel-resizer player-panel-resizer-right max-lg:hidden"
           role="separator"
-          aria-label="调整笔记面板宽度"
+          aria-label="调整右侧面板宽度"
           aria-controls="player-learning-panel"
           aria-orientation="vertical"
           :aria-valuenow="panels.learning.width.value"
@@ -168,17 +165,6 @@ usePageTitle(() => `${video.value?.title ?? '播放器'} · Study Helper`)
               <button
                 type="button"
                 role="tab"
-                :aria-selected="rightTab === 'notes'"
-                class="inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-body-sm font-bold transition-colors duration-100 ease-soft"
-                :class="rightTab === 'notes' ? 'bg-charcoal-ink text-pure-white' : 'text-graphite hover:bg-cream-deep'"
-                @click="rightTab = 'notes'"
-              >
-                <AppIcon name="note" :size="15" />
-                笔记
-              </button>
-              <button
-                type="button"
-                role="tab"
                 :aria-selected="rightTab === 'knowledge'"
                 class="inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-body-sm font-bold transition-colors"
                 :class="
@@ -192,6 +178,12 @@ usePageTitle(() => `${video.value?.title ?? '播放器'} · Study Helper`)
                 type="button"
                 role="tab"
                 :aria-selected="rightTab === 'transcript'"
+                aria-label="逐字稿"
+                :aria-describedby="
+                  transcripts.get(course.id, video.path).status === 'transcribing'
+                    ? 'player-transcript-progress'
+                    : undefined
+                "
                 class="inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-body-sm font-bold transition-colors duration-100 ease-soft"
                 :class="
                   rightTab === 'transcript' ? 'bg-charcoal-ink text-pure-white' : 'text-graphite hover:bg-cream-deep'
@@ -201,9 +193,11 @@ usePageTitle(() => `${video.value?.title ?? '播放器'} · Study Helper`)
                 逐字稿
                 <span
                   v-if="transcripts.get(course.id, video.path).status === 'transcribing'"
+                  id="player-transcript-progress"
                   class="tabular rounded-full bg-sunbeam-yellow px-1.5 text-caption text-charcoal-ink"
-                  :title="'转写中'"
+                  title="转写中"
                 >
+                  <span class="sr-only">转写中</span>
                   {{
                     transcripts.get(course.id, video.path).progress === null
                       ? '…'
@@ -238,16 +232,6 @@ usePageTitle(() => `${video.value?.title ?? '播放器'} · Study Helper`)
             :key="`assistant:${course.id}:${video.path}`"
           />
           <LessonKnowledgePanel v-if="video" v-show="rightTab === 'knowledge'" />
-          <AffineWorkspace
-            v-if="video"
-            v-show="rightTab === 'notes'"
-            :course-id="course.id"
-            :path="video.path"
-            :title="video.title"
-            :active="rightPanelOpen && rightTab === 'notes'"
-            :blocked="player.state.fullscreen || treeOpen || !!panels.dragging.value"
-          />
-
           <TranscriptPanel
             v-if="video"
             v-show="rightTab === 'transcript'"

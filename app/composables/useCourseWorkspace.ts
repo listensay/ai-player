@@ -63,7 +63,7 @@ export function provideCourseWorkspace() {
   const pendingSeek = ref<{ path: string; seconds: number } | null>(null)
   const { treeOpen, desktopTreeOpen, treeVisible, toggleTree } = usePlayerDirectory()
   const rightPanelOpen = ref(true)
-  const rightTab = ref<'knowledge' | 'notes' | 'transcript' | 'assistant'>('notes')
+  const rightTab = ref<'knowledge' | 'transcript' | 'assistant'>('transcript')
   const transcripts = useTranscripts()
 
   const toast = ref('')
@@ -147,25 +147,10 @@ export function provideCourseWorkspace() {
     ),
   )
   watch(
-    () =>
-      [
-        course.value?.id,
-        video.value?.path,
-        currentView.value,
-        guide.configured.value,
-        guide.state.settings.provider,
-        guide.state.settings.contextWindow,
-        guide.state.settings.baseUrl,
-        guide.state.settings.model,
-        guide.state.settings.apiKey,
-      ] as const,
-    (value, previous) => {
-      if (currentView.value !== 'player' || !course.value || !video.value) return
-      if (
-        (!previous || value[0] !== previous[0] || value[1] !== previous[1] || value[2] !== previous[2]) &&
-        (rightTab.value !== 'assistant' || previous?.[2] !== 'player')
-      )
-        rightTab.value = 'notes'
+    [() => course.value?.id, () => video.value?.path, currentView],
+    ([id, path, view], previous) => {
+      if (view !== 'player' || !id || !path) return
+      if (rightTab.value !== 'assistant' || previous?.[2] !== 'player') rightTab.value = 'transcript'
     },
     { immediate: true },
   )
@@ -385,14 +370,6 @@ export function provideCourseWorkspace() {
     if (item) guide.completeTodayItem(item.id, true)
     segment.dismiss()
     showToast('片段已标记完成，掌握程度需单独记录')
-  }
-
-  async function noteAfterSegment() {
-    player.pause()
-    segment.dismiss()
-    await leaveFullscreen()
-    rightPanelOpen.value = true
-    rightTab.value = 'notes'
   }
 
   function selectGuideVideo(path: string, seconds?: number) {
@@ -663,7 +640,6 @@ export function provideCourseWorkspace() {
     openPractice,
     practiceSegment,
     completeSegment,
-    noteAfterSegment,
     selectGuideVideo,
     selectVideo,
     seekTo,

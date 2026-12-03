@@ -49,7 +49,7 @@ function doneCount(recent: RecentCourse) {
     <h1 class="mt-10 max-w-2xl text-center text-heading-lg font-bold text-charcoal-ink md:text-display">
       本地课程学习与规划
     </h1>
-    <p class="mt-5 max-w-xl text-center text-body text-graphite">播放课程、记录笔记，通过 AI 规划学习路线。</p>
+    <p class="mt-5 max-w-xl text-center text-body text-graphite">播放课程、查看逐字稿，通过 AI 规划学习路线。</p>
 
     <div class="mt-8 flex flex-col items-center gap-3">
       <UiButton variant="primary" size="lg" :disabled="store.state.loading" @click="openFolder">

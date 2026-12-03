@@ -68,7 +68,6 @@ async function initialize() {
       })
     })
     instance.addCommand(monaco.KeyMod.CtrlCmd | monaco.KeyCode.KeyS, () => emit('save'))
-    if (import.meta.env.MODE === 'desktop-smoke') window.__AI_PLAYER_SMOKE_EDITOR__ = instance
     measure.finish()
   } catch {
     error.value = '代码编辑器加载失败。'
@@ -95,8 +94,6 @@ watch(
 onBeforeUnmount(() => {
   disposed = true
   subscription?.dispose()
-  if (import.meta.env.MODE === 'desktop-smoke' && window.__AI_PLAYER_SMOKE_EDITOR__ === instance)
-    window.__AI_PLAYER_SMOKE_EDITOR__ = undefined
   instance?.dispose()
   model?.dispose()
 })

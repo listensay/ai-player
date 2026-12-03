@@ -62,7 +62,7 @@ onMounted(load)
             }}
           </p>
         </div>
-        <p class="text-body-sm text-stone">课程列表、笔记、学习记录与设置。</p>
+        <p class="text-body-sm text-stone">课程列表、学习记录与设置。</p>
         <div class="flex flex-wrap gap-2">
           <UiButton size="sm" :disabled="busy" @click="choose(false)">迁移当前数据</UiButton>
           <UiButton size="sm" variant="ghost" :disabled="busy" @click="choose(true)">打开已有数据</UiButton>

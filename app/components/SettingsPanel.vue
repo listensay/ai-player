@@ -102,7 +102,7 @@ async function exportReport() {
                   </tr>
                 </tbody>
               </table>
-              <p v-else class="text-body-sm text-stone">完成打开课程、播放或编辑笔记后，可查看对应耗时。</p>
+              <p v-else class="text-body-sm text-stone">打开课程或播放视频后，可查看对应耗时。</p>
               <p v-if="reportMessage" role="status" class="text-body-sm">{{ reportMessage }}</p>
               <p v-if="reportError" role="alert" class="text-body-sm text-error">{{ reportError }}</p>
             </div>

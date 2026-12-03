@@ -9,9 +9,6 @@
     "allow-choose-data-directory",
     "allow-cancel-data-directory",
     "allow-data-storage-flush",
-    "allow-notes-storage-info",
-    "allow-choose-notes-directory",
-    "allow-notes-storage-flush",
 
     "core:default",
     "notification:default",
@@ -34,10 +31,6 @@
         }
       ]
     },
-    "allow-desktop-smoke-report",
-    "allow-desktop-smoke-affine",
-    "allow-desktop-smoke-notes-directory",
-    "allow-desktop-smoke-desktop",
     "allow-confirm-asr-quit",
     "allow-asr-start",
     "allow-asr-stop",
@@ -56,9 +49,6 @@
     "allow-autostart-enabled",
     "allow-set-autostart",
     "allow-play-reminder-sound",
-    "allow-affine-prepare",
-    "allow-affine-layout",
-    "allow-affine-ai-response",
     "allow-database-request",
     "allow-export-learning-plan",
     "allow-export-study-digest",

@@ -5,9 +5,9 @@ export interface VideoEntry {
   kind: 'video'
   /** 文件名，含扩展名 */
   name: string
-  /** 去掉扩展名的标题，用作笔记文件名 */
+  /** 去掉扩展名的课程视频标题 */
   title: string
-  /** 相对课程根目录的路径，如 "01-基础/02-变量.mp4"，作为进度与笔记的键 */
+  /** 相对课程根目录的路径，如 "01-基础/02-变量.mp4"，作为学习进度的键 */
   path: string
   /** 所在目录相对路径，根目录为 "" */
   dir: string

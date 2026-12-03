@@ -233,7 +233,6 @@ defineExpose({ toggleFullscreen })
     ref="wrapperEl"
     class="flex min-h-0 flex-1 flex-col gap-4"
     :class="state.fullscreen ? 'fixed inset-0 z-50 h-dvh w-screen bg-soft-black p-4' : ''"
-    :data-fullscreen="state.fullscreen"
   >
     <!-- 舞台：奶油桌面上唯一的深色物件，24px 圆角 + 2px 偏移阴影 -->
     <div

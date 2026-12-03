@@ -18,7 +18,6 @@ const emit = defineEmits<{
   settings: []
   study: []
   guide: []
-  notes: []
 }>()
 </script>
 
@@ -58,9 +57,6 @@ const emit = defineEmits<{
         </UiButton>
       </template>
       <template v-else>
-        <UiButton variant="text" size="sm" aria-label="笔记" title="笔记" @click="emit('notes')">
-          <AppIcon name="note" :size="18" /><span>笔记</span>
-        </UiButton>
         <UiButton
           variant="text"
           size="sm"

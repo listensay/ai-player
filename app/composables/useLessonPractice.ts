@@ -68,7 +68,6 @@ export function useLessonPractice(
     path: '',
     title: '',
     scope: null as PracticeScope | null,
-    note: '',
     cues: [] as SubtitleCue[],
     supplement: '',
     records: [] as PracticeRecord[],
@@ -100,11 +99,11 @@ export function useLessonPractice(
   const current = computed(() => state.records.find((r) => r.id === state.selectedId && r.path === state.path))
   const history = computed(() => state.records.filter((r) => r.path === state.path))
   const sources = computed(() => {
-    if (state.preparedSources === null) return practiceSources(state.note, state.cues, state.supplement, state.scope)
+    if (state.preparedSources === null) return practiceSources(state.cues, state.supplement, state.scope)
     if (!state.preparedSources.length || mode === 'daily') return state.preparedSources
     return [
       ...state.preparedSources,
-      ...practiceSources(state.note, [], state.supplement, state.scope).map((s) => ({ ...s, id: `m${s.id}` })),
+      ...practiceSources([], state.supplement, state.scope).map((s) => ({ ...s, id: `m${s.id}` })),
     ]
   })
   const hasMaterial = computed(() => enoughPracticeMaterial(sources.value))
@@ -344,7 +343,6 @@ export function useLessonPractice(
     state.error = ''
     state.materialNotice = ''
     state.hintError = ''
-    state.note = ''
     state.cues = []
     state.preparedSources = options.sources ? [] : null
     selectOpeningQuestion(scope)
@@ -372,7 +370,6 @@ export function useLessonPractice(
       const cues = await loadLessonSubtitles(video)
       if (controller.signal.aborted) return
       state.cues = cues
-      state.note = ''
       if (options.sources) {
         const summary = await options.sources(video, scope)
         if (controller.signal.aborted) return
@@ -401,7 +398,6 @@ export function useLessonPractice(
       error: '',
       hintError: '',
       materialNotice: '',
-      note: '',
       cues: [],
       supplement: '',
       preparedSources: [],
@@ -695,7 +691,6 @@ export function useLessonPractice(
       state.records = []
       state.selectedId = ''
       state.path = ''
-      state.note = ''
       state.cues = []
       state.supplement = ''
       state.storageError = ''

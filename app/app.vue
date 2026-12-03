@@ -15,7 +15,6 @@ import { RouterView } from 'vue-router'
 import { useProgress } from '~/composables/useProgress'
 import { onMounted, watch } from 'vue'
 import { pruneAiBatchCache } from '~/utils/aiBatchTask'
-import { useNoteAiBridge } from '~/composables/useNoteAiBridge'
 onMounted(() => {
   void pruneAiBatchCache()
 })
@@ -32,7 +31,6 @@ const {
   currentView,
   toast,
   course,
-  guide,
   practice,
   daily,
   openDailyPractice,
@@ -41,7 +39,6 @@ const {
   startSegment,
   selectGuideVideo,
 } = provideCourseWorkspace()
-useNoteAiBridge(guide.state.settings)
 // Preserve old saved links while all in-app entries open overlays without navigation.
 watch(
   () => route.query.dialog,
@@ -83,7 +80,6 @@ watch(
           @help="helpOpen = true"
           @close="router.push('/')"
           @guide="openGuide()"
-          @notes="router.push('/notes')"
         >
           <template v-if="course && currentView === 'player'" #center>
             <PlayerStudyHeader />

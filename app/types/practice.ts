@@ -4,7 +4,7 @@ export interface PracticeScope {
 }
 export interface PracticeSource {
   id: string
-  kind: 'note' | 'subtitle' | 'supplement' | 'summary'
+  kind: 'subtitle' | 'supplement' | 'summary'
   path?: string
   text: string
   start?: number

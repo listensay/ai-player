@@ -346,7 +346,7 @@ pub async fn confirm_asr_quit(app: tauri::AppHandle) -> bool {
     use tauri_plugin_dialog::{DialogExt, MessageDialogButtons};
     tauri::async_runtime::spawn_blocking(move || {
         app.dialog()
-            .message("仍有转写任务正在进行。退出将停止未完成任务，已保存的字幕和笔记会保留。")
+            .message("仍有转写任务正在进行。退出将停止未完成任务，已保存的字幕会保留。")
             .title("退出 Study Helper")
             .buttons(MessageDialogButtons::OkCancelCustom(
                 "停止并退出".into(),

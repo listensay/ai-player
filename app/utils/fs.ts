@@ -63,7 +63,7 @@ export async function scanCourse(root: CourseDirectoryHandle): Promise<{ tree: F
     for await (const entry of dir.values()) {
       if (entry.name.startsWith('.') || IGNORED_DIRS.has(entry.name)) continue
       if (entry.kind === 'directory') {
-        // "xxx.assets" 是笔记截图目录，不当作章节
+        // 资源附件目录不当作章节
         if (entry.name.endsWith('.assets')) continue
         subdirs.push(entry)
       } else if (isVideoFile(entry.name)) {

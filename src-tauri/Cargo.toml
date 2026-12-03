@@ -1,6 +1,6 @@
 [package]
 name = "study-helper"
-version = "0.0.5"
+version = "0.0.6"
 description = "Local video learning workspace"
 edition = "2021"
 rust-version = "1.88"
@@ -8,9 +8,6 @@ rust-version = "1.88"
 [lib]
 name = "study_helper_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
-
-[features]
-desktop-smoke = []
 
 [build-dependencies]
 tauri-build = { version = "2.6.3", features = [] }

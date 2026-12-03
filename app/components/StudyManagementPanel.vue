@@ -21,7 +21,7 @@ watch(
   { immediate: true },
 )
 const sections = [
-  { id: 'connections', title: '学习日历', icon: 'note' },
+  { id: 'connections', title: '学习日历', icon: 'calendar' },
   { id: 'reminders', title: '学习提醒', icon: 'bell' },
 ] as const
 const tools = useStudyTools(),
