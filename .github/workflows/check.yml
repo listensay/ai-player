@@ -5,7 +5,7 @@ jobs:
     runs-on: macos-latest
     env:
       # CI has no local SSD mount; keep the project's Cargo configuration intact.
-      CARGO_TARGET_DIR: ${{ runner.temp }}/ai-player-target
+      CARGO_TARGET_DIR: ${{ github.workspace }}/src-tauri/target
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
